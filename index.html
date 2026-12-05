@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSM Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FSM Simulator</h1>
+    <p>Simulator DFA, NFA, dan ε-NFA — Teori Bahasa dan Otomata</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="h-def">
+      <h2 id="h-def">1. Definisi Mesin</h2>
+      <label for="example">Contoh</label>
+      <select id="example"></select>
+      <label for="definition">Definisi (format teks)</label>
+      <textarea id="definition" rows="18" spellcheck="false"></textarea>
+      <button id="create" class="primary">Buat Mesin</button>
+      <div id="errors" class="errors" role="alert"></div>
+      <details>
+        <summary>Bantuan format</summary>
+        <p>Bagian: <code>#states</code>, <code>#initial</code>, <code>#accepting</code>, <code>#alphabet</code>, <code>#transitions</code>.</p>
+        <p>Transisi: <code>asal:simbol&gt;tujuan</code>. Beberapa tujuan atau simbol dipisah koma, contoh <code>s0:a&gt;s1,s2</code>.</p>
+        <p>Epsilon ditulis <code>$</code> atau <code>ε</code>. Komentar diawali <code>//</code>.</p>
+      </details>
+    </section>
+
+    <div class="right">
+      <section class="panel" aria-labelledby="h-dia">
+        <h2 id="h-dia">2. Diagram State <span id="type" class="badge"></span></h2>
+        <div id="diagram" class="diagram"></div>
+        <p class="legend">Panah masuk = state awal · lingkaran ganda = final state · biru = aktif · seret state untuk memindahkan</p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-sim">
+        <h2 id="h-sim">3. Simulator String</h2>
+        <label for="input">String input (kosong = ε)</label>
+        <input id="input" type="text" autocomplete="off" spellcheck="false">
+        <div class="controls">
+          <button id="start" class="primary">Start / Reset</button>
+          <button id="back">◀ Step Backward</button>
+          <button id="forward">Step Forward ▶</button>
+          <button id="run">Run All ⏩</button>
+        </div>
+        <div id="tape" class="tape" aria-label="Posisi pembacaan string"></div>
+        <p id="status" class="status" aria-live="polite"></p>
+        <div id="result" class="result" aria-live="assertive"></div>
+        <div class="table-wrap"><table id="trace"></table></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-tab">
+        <h2 id="h-tab">4. Tabel Transisi</h2>
+        <div class="table-wrap"><table id="delta"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="fsm.js"></script>
+  <script src="diagram.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
